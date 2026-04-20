@@ -1,0 +1,126 @@
+.hero-section {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.promo-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  aspect-ratio: 4/5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+  transform: rotate(2deg);
+  transition: transform var(--transition-slow);
+}
+
+.promo-card:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+.promo-card img {
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* Fixes white backgrounds in dark mode somewhat, or just standard display */
+  filter: contrast(1.1) drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+
+.hero-visuals {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* Home Products Grid styles */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.product-card {
+  padding: 1.5rem;
+  text-align: center;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-image {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.product-title {
+  font-size: 1rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-price {
+  color: var(--text-secondary);
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.explore-btn {
+  width: fit-content;
+  margin: 3rem auto 0;
+  display: flex;
+}
+
+.featured-section {
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .hero-actions {
+    justify-content: center;
+  }
+  
+  .hero-section {
+    min-height: auto;
+    padding: 2rem 0;
+  }
+}

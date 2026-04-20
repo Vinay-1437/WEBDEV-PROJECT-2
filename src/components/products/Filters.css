@@ -1,0 +1,105 @@
+.filters-container {
+  padding: 1.5rem;
+  position: sticky;
+  top: 6rem;
+}
+
+.filter-group {
+  margin-bottom: 2rem;
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.filter-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.filter-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+}
+
+.filter-item:hover {
+  color: var(--text-primary);
+}
+
+.filter-item.active {
+  color: var(--accent-primary);
+  font-weight: 500;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--text-muted);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  color: transparent;
+}
+
+.filter-item.active .checkbox, .filter-item:hover .checkbox {
+  border-color: var(--accent-primary);
+}
+
+.filter-item.active .checkbox {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.radio-btn {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--text-muted);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter-item.active .radio-btn, .filter-item:hover .radio-btn {
+  border-color: var(--accent-primary);
+}
+
+.radio-fill {
+  width: 10px;
+  height: 10px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+}
+
+@media (max-width: 900px) {
+  .filters-container {
+    position: static;
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+  }
+  
+  .filter-group {
+    min-width: 200px;
+    margin-bottom: 0;
+  }
+}
